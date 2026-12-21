@@ -32,9 +32,9 @@ jobs:
     - name: Run Linter
       run: |
         pwd
-        # This command finds all Python files recursively and runs flake8 on them
-        find . -name "*.py" -exec flake8 {} +
-        echo "Linted all the python files successfully"
+        # Skip Django migrations.
+        find . -name "*.py" ! -path "*/migrations/*" -exec flake8 {} +
+        echo "Python linting passed"
 
   lint_js:
       name: Lint JavaScript Files
